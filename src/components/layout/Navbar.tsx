@@ -117,6 +117,8 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
         <Logo />
 
+        <DarkModeToggle />
+
         <div className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className={linkClass(link.href)} aria-current={isActive(link.href) ? "page" : undefined}>
@@ -224,7 +226,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3 px-1">
                   {user.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.image} alt="" className="h-10 w-10 rounded-full object-cover" />
+                    <img src={user.image} alt="" className="h-9 w-9 rounded-full object-cover" />
                   ) : (
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
                       {initials(user.name ?? "F")}
