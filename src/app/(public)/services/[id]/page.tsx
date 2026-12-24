@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { API_URL } from "@/lib/api";
 import type { Service } from "@/components/services/ServiceCard";
+import RequestRepairModal from "@/components/services/RequestRepairModal";
 
 interface ServiceDetails extends Service {
   technician: {
@@ -107,6 +108,10 @@ export default async function ServiceDetailsPage({
               </div>
             ))}
           </dl>
+
+          <div className="mt-8">
+            <RequestRepairModal serviceId={service._id} serviceTitle={service.title} />
+          </div>
 
           <p className="mt-6 flex items-center gap-2 text-sm font-medium text-ink-soft">
             <ShieldCheck className="h-4 w-4 shrink-0 text-success" aria-hidden />
