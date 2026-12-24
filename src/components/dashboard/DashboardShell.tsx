@@ -45,7 +45,7 @@ const ROLE_LINKS: Record<Role, NavItem[]> = {
     { label: "Users", href: "/dashboard/admin/users", icon: Users },
     { label: "Services", href: "/dashboard/admin/services", icon: Wrench },
     { label: "Bookings", href: "/dashboard/admin/bookings", icon: ClipboardList },
-    { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
+    { label: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
   ],
 };
 
