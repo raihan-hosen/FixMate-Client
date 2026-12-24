@@ -3,8 +3,27 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CreditCard, Wrench } from "lucide-react";
+import { toast } from "sonner";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import { fetchMyPayments, formatDate, type DashboardPayment } from "@/lib/dashboard-api";
+import { getApiToken } from "@/lib/auth-client";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+
+async function downloadInvoice(id: string) {
+  const token = await getApiToken();
+  const res = await fetch(`${API_BASE}/api/payments/invoice/${id}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!res.ok) throw new Error("Could not download invoice");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `fixmate-invoice-${id}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function CustomerPaymentsPage() {
   const [payments, setPayments] = useState<DashboardPayment[] | null>(null);
@@ -79,7 +98,7 @@ export default function CustomerPaymentsPage() {
                   <tr key={payment._id} className="border-b border-slate-50 last:border-0">
                     <td className="px-5 py-4 font-semibold text-ink">{payment.serviceTitle}</td>
                     <td className="px-5 py-4 text-ink-soft">{payment.technicianName}</td>
-                    <td className="px-5 py-4"><button onClick={() => window.open(`/api/payments/invoice/${payment._id}`, "_blank")} className="btn btn-ghost text-sm">PDF Invoice</button></td>
+                    <td className="px-5 py-4"><button onClick={() => downloadInvoice(payment._id).catch(() => toast.error("Could not download invoice."))} className="btn btn-ghost text-sm">Download Invoice</button></td>
                     <td className="px-5 py-4 font-semibold text-ink">${payment.amount.toFixed(2)}</td>
                     <td className="max-w-44 truncate px-5 py-4 font-mono text-xs text-ink-soft" title={payment.transactionId}>
                       {payment.transactionId}
