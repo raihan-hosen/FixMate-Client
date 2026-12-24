@@ -79,6 +79,7 @@ export default function CustomerPaymentsPage() {
                   <tr key={payment._id} className="border-b border-slate-50 last:border-0">
                     <td className="px-5 py-4 font-semibold text-ink">{payment.serviceTitle}</td>
                     <td className="px-5 py-4 text-ink-soft">{payment.technicianName}</td>
+                    <td className="px-5 py-4"><button onClick={() => window.open(`/api/payments/invoice/${payment._id}`, "_blank")} className="btn btn-ghost text-sm">PDF Invoice</button></td>
                     <td className="px-5 py-4 font-semibold text-ink">${payment.amount.toFixed(2)}</td>
                     <td className="max-w-44 truncate px-5 py-4 font-mono text-xs text-ink-soft" title={payment.transactionId}>
                       {payment.transactionId}

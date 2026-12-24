@@ -18,6 +18,9 @@ export interface DashboardBooking {
   customerName?: string;
   customerEmail?: string;
   createdAt?: string;
+  statusHistory?: { status: string; changedAt: string }[];
+  rating?: number;
+  review?: string;
 }
 
 export interface DashboardPayment {
@@ -87,6 +90,7 @@ export interface DashboardService {
   approvalStatus: string;
   isAvailable: boolean;
   createdAt?: string;
+  technicianPlan?: "free" | "pro";
 }
 
 export type ServiceInput = Pick<
@@ -170,6 +174,37 @@ export async function setBookingStatus(id: string, status: string, finalAmount?:
   };
   if (!res.ok || !json.success || !json.data) {
     throw new Error(json.message ?? "Could not update the booking status.");
+  }
+  return json.data;
+}
+
+// ----- Ratings & reviews --------------------------------------------------
+
+export interface BookingRatingInfo {
+  serviceId: string;
+  rating: number;
+  review?: string;
+}
+
+export async function fetchRatedBookings(): Promise<DashboardBooking[]> {
+  const res = await authFetch("/bookings/ratings");
+  if (!res.ok) throw new Error("Could not load ratings.");
+  const json = (await res.json()) as { data: DashboardBooking[] };
+  return json.data ?? [];
+}
+
+export async function setBookingRating(id: string, rating: number, review: string): Promise<DashboardBooking> {
+  const res = await authFetch(`/bookings/${id}/rating`, {
+    method: "PATCH",
+    body: JSON.stringify({ rating, review }),
+  });
+  const json = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
+    data?: DashboardBooking;
+    message?: string;
+  };
+  if (!res.ok || !json.success || !json.data) {
+    throw new Error(json.message ?? "Could not save the rating.");
   }
   return json.data;
 }

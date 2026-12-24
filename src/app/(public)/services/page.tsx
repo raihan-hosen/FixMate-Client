@@ -29,14 +29,16 @@ function sanitize(params: SearchParams) {
   const serviceMode = (MODES as readonly string[]).includes(modeRaw) ? modeRaw : "";
   const sortRaw = first(params.sort);
   const sort = (SORTS as readonly string[]).includes(sortRaw) ? sortRaw : "newest";
+  const skip = Number(first(params.skip));
 
   const query = new URLSearchParams();
   if (search) query.set("search", search);
   if (category) query.set("category", category);
   if (serviceMode) query.set("serviceMode", serviceMode);
   if (sort !== "newest") query.set("sort", sort);
+  if (Number.isInteger(skip) && skip >= 0) query.set("skip", String(skip));
 
-  return { search, category, serviceMode, sort, queryString: query.toString() };
+  return { search, category, serviceMode, sort, skip, queryString: query.toString() };
 }
 
 function ServicesSkeleton() {
@@ -55,6 +57,28 @@ function ServicesSkeleton() {
   );
 }
 
+async function getRatingSummaries(): Promise<Record<string, { average: number; count: number }>> {
+  try {
+    const res = await apiFetch<{
+      success: boolean;
+      data: Array<{ serviceId: string; rating: number }>;
+    }>("/bookings/ratings", { cache: "no-store" });
+    const map: Record<string, { sum: number; count: number }> = {};
+    for (const item of res.data ?? []) {
+      if (typeof item.rating !== "number") continue;
+      const entry = map[item.serviceId] ?? { sum: 0, count: 0 };
+      entry.sum += item.rating;
+      entry.count += 1;
+      map[item.serviceId] = entry;
+    }
+    return Object.fromEntries(
+      Object.entries(map).map(([id, v]) => [id, { average: v.sum / v.count, count: v.count }]),
+    );
+  } catch {
+    return {};
+  }
+}
+
 async function ServicesResults({ queryString }: { queryString: string }) {
   let services: Awaited<ReturnType<typeof fetchServices>> = [];
   try {
@@ -62,6 +86,7 @@ async function ServicesResults({ queryString }: { queryString: string }) {
   } catch {
     services = [];
   }
+  const ratingSummaries = await getRatingSummaries();
 
   if (services.length === 0) {
     return (
@@ -87,7 +112,7 @@ async function ServicesResults({ queryString }: { queryString: string }) {
       </p>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
-          <ServiceCard key={service._id} service={service} />
+          <ServiceCard key={service._id} service={service} ratingSummary={ratingSummaries[service._id]} />
         ))}
       </div>
     </>
@@ -103,6 +128,48 @@ async function fetchServices(queryString: string) {
 }
 
 export default async function ServicesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+
+/** Pagination component for services browse. */
+function ServicesPagination({ skip, total }: { skip: number; total: number }) {
+  const pageSize = 6;
+  const totalPages = Math.ceil(total / pageSize);
+  const currentPage = Math.floor(skip / pageSize) + 1;
+
+  const hasPrev = currentPage > 1;
+  const hasNext = currentPage < totalPages;
+
+  return (
+    <nav aria-label="Services pagination" className="mt-6">
+      {hasPrev && (
+        <Link
+          href={`/services?${new URLSearchParams({
+            search: first(params.search),
+            category: first(params.category),
+            serviceMode: first(params.serviceMode),
+            sort: first(params.sort),
+            skip: String(Math.max(0, skip - pageSize)),
+          })}`}
+          className="btn btn-ghost text-sm">
+            Previous
+        </Link>
+      )}
+      {hasNext && (
+        <Link
+          href={`/services?${new URLSearchParams({
+            search: first(params.search),
+            category: first(params.category),
+            serviceMode: first(params.serviceMode),
+            sort: first(params.sort),
+            skip: String(skip + pageSize),
+          })}`}
+          className="btn btn-ghost text-sm">
+            Next
+        </Link>
+      )}
+    </nav>
+  );
+}
+
   const params = sanitize(await searchParams);
 
   return (

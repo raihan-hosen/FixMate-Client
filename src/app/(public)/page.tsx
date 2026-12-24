@@ -55,6 +55,26 @@ const STATS = [
 
 export default async function HomePage() {
   const featured = await getFeaturedServices();
+  let ratingSummaries: Record<string, { average: number; count: number }> = {};
+  try {
+    const res = await apiFetch<{
+      success: boolean;
+      data: Array<{ serviceId: string; rating: number }>;
+    }>("/bookings/ratings", { cache: "no-store" });
+    const map: Record<string, { sum: number; count: number }> = {};
+    for (const item of res.data ?? []) {
+      if (typeof item.rating !== "number") continue;
+      const entry = map[item.serviceId] ?? { sum: 0, count: 0 };
+      entry.sum += item.rating;
+      entry.count += 1;
+      map[item.serviceId] = entry;
+    }
+    ratingSummaries = Object.fromEntries(
+      Object.entries(map).map(([id, v]) => [id, { average: v.sum / v.count, count: v.count }]),
+    );
+  } catch {
+    ratingSummaries = {};
+  }
 
   return (
     <>
@@ -121,7 +141,7 @@ export default async function HomePage() {
           {featured.length > 0 ? (
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((service) => (
-                <ServiceCard key={service._id} service={service} />
+                <ServiceCard key={service._id} service={service} ratingSummary={ratingSummaries[service._id]} />
               ))}
             </div>
           ) : (

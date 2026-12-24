@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Home, Package, UserRound, Video } from "lucide-react";
+import { ArrowRight, Home, Package, Star, UserRound, Video } from "lucide-react";
 
 export type ServiceMode = "onsite" | "pickup" | "remote";
 
@@ -26,7 +26,12 @@ const MODE_LABELS: Record<ServiceMode, { label: string; icon: typeof Home }> = {
   remote: { label: "Remote", icon: Video },
 };
 
-export default function ServiceCard({ service }: { service: Service }) {
+export interface RatingSummary {
+  average: number;
+  count: number;
+}
+
+export default function ServiceCard({ service, ratingSummary }: { service: Service; ratingSummary?: RatingSummary }) {
   const mode = MODE_LABELS[service.serviceMode] ?? MODE_LABELS.onsite;
   const ModeIcon = mode.icon;
 
@@ -56,6 +61,13 @@ export default function ServiceCard({ service }: { service: Service }) {
           <UserRound className="h-4 w-4 shrink-0" aria-hidden />
           <span className="truncate">{service.technicianName}</span>
         </p>
+
+        {ratingSummary && ratingSummary.count > 0 ? (
+          <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-600">
+            <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
+            {ratingSummary.average.toFixed(1)} ({ratingSummary.count} review{ratingSummary.count === 1 ? "" : "s"})
+          </p>
+        ) : null}
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <p className="text-sm text-ink-soft">

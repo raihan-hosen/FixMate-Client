@@ -12,6 +12,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import { DarkModeToggle } from "@/components/layout/DarkModeToggle";
 import { toast } from "sonner";
 import { signOut, useSession } from "@/lib/auth-client";
 
@@ -129,6 +130,7 @@ export default function Navbar() {
             <div className="h-9 w-24 animate-pulse rounded-lg bg-slate-100" aria-hidden />
           ) : user ? (
             <div className="relative" ref={menuRef}>
+              <DarkModeToggle />
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
@@ -248,6 +250,7 @@ export default function Navbar() {
               <div className="flex gap-2">
                 <Link href="/sign-in" className="btn btn-outline flex-1">Sign In</Link>
                 <Link href="/sign-up" className="btn btn-primary flex-1">Sign Up</Link>
+                <DarkModeToggle />
               </div>
             )}
           </div>

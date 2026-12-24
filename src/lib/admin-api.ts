@@ -8,6 +8,7 @@ export interface AdminUser {
   name: string;
   email: string;
   role: string;
+  plan?: "free" | "pro";
   phone?: string;
   area?: string;
   bio?: string;
@@ -30,6 +31,7 @@ export interface AdminService {
   approvalStatus: string;
   isAvailable: boolean;
   createdAt?: string;
+  technicianPlan?: "free" | "pro";
 }
 
 export interface AdminStats {
