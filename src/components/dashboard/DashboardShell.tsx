@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Briefcase,
+  Plus,
   ClipboardList,
   CreditCard,
   Home,
@@ -36,8 +36,9 @@ const ROLE_LINKS: Record<Role, NavItem[]> = {
   ],
   technician: [
     { label: "Overview", href: "/dashboard/technician", icon: LayoutDashboard },
-    { label: "My Services", href: "/dashboard/technician/services", icon: Wrench },
-    { label: "My Jobs", href: "/dashboard/technician/jobs", icon: Briefcase },
+    { label: "Add Service", href: "/dashboard/technician/add-service", icon: Plus },
+    { label: "My Services", href: "/dashboard/technician/my-services", icon: Wrench },
+    { label: "Manage Requests", href: "/dashboard/technician/requests", icon: ClipboardList },
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
