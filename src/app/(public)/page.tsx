@@ -79,12 +79,24 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-2 lg:pt-20">
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-amber-300/10 blur-3xl" />
+        </div>
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-2 lg:pt-20">
         <div>
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
-            Broken something? We&apos;ll fix it.
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-3 py-1 text-xs font-semibold text-primary shadow-sm backdrop-blur-sm dark:border-cyan-400/20 dark:bg-slate-900/60 dark:text-cyan-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Trusted local repair, on your schedule
+          </span>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Broken something?{" "}
+            <span className="bg-gradient-to-r from-primary to-cyan-500 bg-clip-text text-transparent dark:from-cyan-300 dark:to-teal-300">
+              We&apos;ll fix it.
+            </span>
           </h1>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
             Book a verified technician for phones, laptops and home appliances — pay only after the job is done.
           </p>
 
@@ -114,18 +126,22 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-3xl bg-slate-100">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop"
-            alt="A FixMate technician repairing home electrical equipment"
-            className="aspect-[4/3] w-full object-cover"
-          />
+        <div className="relative">
+          <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-amber-300/20 blur-2xl" />
+          <div className="overflow-hidden rounded-[2rem] border border-white/60 bg-slate-100 shadow-[0_20px_60px_rgba(15,23,42,0.12)] dark:border-slate-700/60 dark:bg-slate-800">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop"
+              alt="A FixMate technician repairing home electrical equipment"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
         </div>
       </section>
 
       {/* Featured services */}
-      <section className="border-t border-slate-200/70 bg-white">
+      <section className="border-t border-slate-200/70 bg-white/60 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -174,7 +190,7 @@ export default async function HomePage() {
       </section>
 
       {/* Categories + Why choose us */}
-      <section className="border-t border-slate-200/70 bg-white">
+      <section className="border-t border-slate-200/70 bg-white/60 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="text-3xl font-extrabold tracking-tight text-ink">Popular categories</h2>
           <p className="mt-2 text-ink-soft">Whatever&apos;s broken, there&apos;s a specialist for it.</p>

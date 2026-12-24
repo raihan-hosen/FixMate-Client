@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
@@ -16,6 +18,16 @@
   --color-danger: #dc2626;
 }
 
+.dark {
+  --color-ink: #e5eefb;
+  --color-ink-soft: #94a3b8;
+  --color-surface: #020617;
+  --color-primary: #22b8cf;
+  --color-primary-dark: #67e8f9;
+  --color-primary-light: rgba(8, 51, 68, 0.5);
+  --color-accent-light: rgba(69, 26, 3, 0.4);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -23,32 +35,47 @@
 
   body {
     @apply bg-surface font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 116, 144, 0.10), transparent),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(245, 158, 11, 0.06), transparent);
+    min-height: 100vh;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 116, 144, 0.18), transparent),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(245, 158, 11, 0.08), transparent);
   }
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
+
+  ::selection {
+    @apply bg-primary/20 text-primary-dark;
+  }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-dark;
+    @apply bg-primary text-white shadow-sm shadow-primary/20 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-md hover:shadow-primary/25 active:translate-y-0;
   }
 
   .btn-accent {
-    @apply bg-accent text-ink hover:bg-amber-400;
+    @apply bg-accent text-ink shadow-sm shadow-amber-500/20 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-md active:translate-y-0;
   }
 
   .btn-outline {
-    @apply border border-slate-200 bg-white text-ink hover:border-primary hover:text-primary;
+    @apply border border-slate-200/80 bg-white/70 text-ink shadow-sm backdrop-blur-sm hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-md dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-primary/50 dark:hover:text-primary-light;
   }
 
   .btn-ghost {
-    @apply text-ink-soft hover:bg-slate-100 hover:text-ink;
+    @apply text-ink-soft hover:bg-slate-100/80 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white;
   }
 
   .badge {
@@ -56,26 +83,30 @@
   }
 
   .badge-customer {
-    @apply bg-sky-100 text-sky-800;
+    @apply bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300;
   }
 
   .badge-technician {
-    @apply bg-primary-light text-primary-dark;
+    @apply bg-primary-light text-primary-dark dark:bg-cyan-950/60 dark:text-cyan-300;
   }
 
   .badge-admin {
-    @apply bg-accent-light text-accent-dark;
+    @apply bg-accent-light text-accent-dark dark:bg-amber-950/50 dark:text-amber-300;
   }
 
   .badge-neutral {
-    @apply bg-slate-100 text-slate-600;
+    @apply bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300;
   }
 
   .input {
-    @apply w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:outline-none;
+    @apply w-full rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 text-sm text-ink shadow-sm backdrop-blur-sm placeholder:text-slate-400 transition-all focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-primary/60 dark:focus:ring-primary/15;
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200/70 bg-white shadow-sm;
+    @apply rounded-2xl border border-slate-200/70 bg-white/80 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-[0_1px_2px_rgba(0,0,0,0.2),0_8px_24px_rgba(0,0,0,0.2)];
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/60 bg-white/60 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/50;
   }
 }
