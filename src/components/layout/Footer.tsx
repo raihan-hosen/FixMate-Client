@@ -6,8 +6,8 @@ const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Sign In", href: "/signin" },
-  { label: "Sign Up", href: "/signup" },
+  { label: "Sign In", href: "/sign-in" },
+  { label: "Sign Up", href: "/sign-up" },
 ] as const;
 
 const CATEGORIES = [

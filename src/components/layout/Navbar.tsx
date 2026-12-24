@@ -189,8 +189,8 @@ export default function Navbar() {
             </div>
           ) : (
             <>
-              <Link href="/signin" className="btn btn-ghost">Sign In</Link>
-              <Link href="/signup" className="btn btn-primary">Sign Up</Link>
+              <Link href="/sign-in" className="btn btn-ghost">Sign In</Link>
+              <Link href="/sign-up" className="btn btn-primary">Sign Up</Link>
             </>
           )}
         </div>
@@ -246,8 +246,8 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex gap-2">
-                <Link href="/signin" className="btn btn-outline flex-1">Sign In</Link>
-                <Link href="/signup" className="btn btn-primary flex-1">Sign Up</Link>
+                <Link href="/sign-in" className="btn btn-outline flex-1">Sign In</Link>
+                <Link href="/sign-up" className="btn btn-primary flex-1">Sign Up</Link>
               </div>
             )}
           </div>
