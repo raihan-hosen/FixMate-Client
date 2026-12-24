@@ -163,7 +163,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 hidden border-r border-slate-200/70 bg-white transition-all lg:block ${
-          collapsed ? "w-20" : "w-64"
+          collapsed ? "w-20" : "w-64 transition-colors"
         }`}
       >
         {sidebarContent}
